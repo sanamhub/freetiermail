@@ -14,12 +14,26 @@ updates:
         patterns: ["Microsoft.Extensions.*"]
       test:
         patterns: ["xunit.*", "Microsoft.Testing.*"]
+      # Everything else, one pull request for minor and patch releases.
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # .NET 10 is the LTS line and 11 is not. Raise these by hand with the next LTS.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
 
   # The SDK version in global.json.
   - package-ecosystem: dotnet-sdk
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Stay on the LTS SDK. 10.0 feature bands and patches still arrive.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the SHA-pinned actions current. Dependabot updates a SHA pin when it carries a version
   # comment, which is why every pin has one.
@@ -34,3 +48,6 @@ updates:
       # init and analyze must share a version. Bumped apart, each PR fails the CodeQL job.
       codeql:
         patterns: ["github/codeql-action*"]
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
