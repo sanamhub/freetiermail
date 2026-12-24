@@ -5,6 +5,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- `FreeTierMail.Smtp` moves from MailKit 4.18.1 to 5.2.0, which includes security fixes in MailKit
+  and MimeKit. MailKit 5 depends on `MimeKit.Core`, so the package no longer pulls in
+  `System.Security.Cryptography.Pkcs`. MailKit 5 is a breaking release: if your code uses it
+  directly, read its porting guide.
+
 ## [0.1.0-alpha.2] - 2026-10-15
 
 ### Security
